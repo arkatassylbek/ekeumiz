@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>✦</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#040914">
+<meta property="og:title" content="Саған арналған аспан ✦"><meta property="og:description" content="Жеті жұлдызды бірге жағайық"><meta property="og:type" content="website"><meta property="og:image" content="https://arkatassylbek.github.io/ekeumiz/og.jpg"><meta property="og:url" content="https://arkatassylbek.github.io/ekeumiz/">
+<style>html,body{height:100%;margin:0;background:#040914;color:#c3d2ee;font:17px/1.5 system-ui,sans-serif}body{display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}i{display:block;font-style:normal;font-size:40px;color:#83efd2;animation:a 1.2s ease-in-out infinite alternate}@keyframes a{from{opacity:.2}}</style></head>
+<body><div><i>✦</i><p id="m">Жұлдыздар жиналып жатыр…</p></div>
+<script>(async()=>{const m=document.getElementById('m'),k=location.hash.slice(1).split(/[^\w-]/)[0];
+if(k.length!==22){m.textContent='Сілтеме толық көшірілмеген сияқты. Қайта сұрап ал 🙂';return}
+try{const b=new Uint8Array(await(await fetch('sky.bin')).arrayBuffer()),r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),q=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']),h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},q,b.subarray(12)));document.open();document.write(h);document.close()}
+catch(e){m.textContent='Ашылмады. Бетті жаңартып көр.'}})()</script></body></html>
