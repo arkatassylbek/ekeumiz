@@ -6,5 +6,5 @@
 <body><div><i>✦</i><p id="m">Жұлдыздар жиналып жатыр…</p></div>
 <script>(async()=>{const m=document.getElementById('m'),k=location.hash.slice(1).split(/[^\w-]/)[0];
 if(k.length!==22){m.textContent='Сілтеме толық көшірілмеген сияқты. Қайта сұрап ал 🙂';return}
-try{const b=new Uint8Array(await(await fetch('sky.bin')).arrayBuffer()),r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),q=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']),h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},q,b.subarray(12)));document.open();document.write(h);document.close()}
+try{const b=new Uint8Array(await(await fetch('sky.bin',{cache:'no-cache'})).arrayBuffer()),r=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),q=await crypto.subtle.importKey('raw',r,'AES-GCM',false,['decrypt']),h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},q,b.subarray(12)));document.open();document.write(h);document.close()}
 catch(e){m.textContent='Ашылмады. Бетті жаңартып көр.'}})()</script></body></html>
